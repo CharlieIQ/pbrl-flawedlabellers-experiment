@@ -30,9 +30,7 @@ sys.path.insert(0, str(REPO_ROOT))
 from pbrl_exp.experiment import run_experiment
 from pbrl_exp.labellers import LABELLERS
 from pbrl_exp.query_strategies import QUERY_STRATEGIES
-
-QUERY_BUDGETS = [20, 50, 100, 200, 400]
-SEEDS = [0, 1, 2, 3, 4]
+from pbrl_exp.config import QUERY_BUDGETS, SEEDS
 
 RESULTS_DIR = REPO_ROOT / "results"
 OUT_CSV = RESULTS_DIR / "results.csv"

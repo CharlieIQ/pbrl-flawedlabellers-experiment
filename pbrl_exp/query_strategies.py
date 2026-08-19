@@ -1,5 +1,6 @@
 import numpy as np
 from .gridworld import one_hot
+from .config import DISAGREEMENT_N_CANDIDATES
 
 
 def segment_to_states(seg):
@@ -27,7 +28,7 @@ def random_query(candidate_segments, ensemble, rng, n_candidates=None):
     return candidate_segments[i], candidate_segments[j]
 
 
-def disagreement_query(candidate_segments, ensemble, rng, n_candidates=30):
+def disagreement_query(candidate_segments, ensemble, rng, n_candidates=DISAGREEMENT_N_CANDIDATES):
     """PEBBLE-style: sample a pool of candidate pairs, pick the one the
     reward-model ensemble disagrees on most."""
     best_pair, best_score = None, -1.0

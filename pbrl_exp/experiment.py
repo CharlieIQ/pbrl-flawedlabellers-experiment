@@ -4,12 +4,11 @@ from .agent import QLearningAgent
 from .reward_model import RewardEnsemble
 from .query_strategies import sample_segments, segment_to_states, QUERY_STRATEGIES
 from .labellers import LABELLERS
-
-SEG_LEN_RANGE = (3, 8)
-TRAJS_PER_ROUND = 10
-CANDIDATE_POOL_SIZE = 20
-N_TRAIN_ROUNDS = 40
-EVAL_EVERY = 4
+from .config import (
+    SEG_LEN_RANGE, TRAJS_PER_ROUND, CANDIDATE_POOL_SIZE, N_TRAIN_ROUNDS, EVAL_EVERY,
+    ENSEMBLE_N_MODELS, EXPERIMENT_ENSEMBLE_HIDDEN, ENSEMBLE_LR,
+    ENSEMBLE_EPOCHS_PER_ROUND, ENSEMBLE_TRAIN_BATCH_SIZE, EVAL_EPISODES,
+)
 
 
 def _query_schedule(total_budget, n_rounds):
@@ -36,7 +35,7 @@ def run_experiment(strategy_name, labeller_name, total_query_budget, seed=0):
     rng = np.random.default_rng(seed)
     env = GridWorld(seed=seed)
     agent = QLearningAgent(seed=seed)
-    ensemble = RewardEnsemble(n_models=3, hidden=12, seed=seed * 100, lr=0.05)
+    ensemble = RewardEnsemble(n_models=ENSEMBLE_N_MODELS, hidden=EXPERIMENT_ENSEMBLE_HIDDEN, seed=seed * 100, lr=ENSEMBLE_LR)
 
     query_fn = QUERY_STRATEGIES[strategy_name]
     labeller_fn = LABELLERS[labeller_name]
@@ -67,9 +66,9 @@ def run_experiment(strategy_name, labeller_name, total_query_budget, seed=0):
 
         # 4. train the reward ensemble on the preference dataset so far
         if pref_dataset:
-            for _epoch in range(4):
-                batch = pref_dataset if len(pref_dataset) <= 64 else [
-                    pref_dataset[i] for i in rng.choice(len(pref_dataset), 64, replace=False)
+            for _epoch in range(ENSEMBLE_EPOCHS_PER_ROUND):
+                batch = pref_dataset if len(pref_dataset) <= ENSEMBLE_TRAIN_BATCH_SIZE else [
+                    pref_dataset[i] for i in rng.choice(len(pref_dataset), ENSEMBLE_TRAIN_BATCH_SIZE, replace=False)
                 ]
                 ensemble.train_on_batch(batch)
 
@@ -78,7 +77,7 @@ def run_experiment(strategy_name, labeller_name, total_query_budget, seed=0):
 
         # 6. evaluate true performance periodically
         if (round_i + 1) % EVAL_EVERY == 0:
-            true_return = agent.evaluate_true_return(env, n_episodes=10)
+            true_return = agent.evaluate_true_return(env, n_episodes=EVAL_EPISODES)
             checkpoints.append((cumulative_queries, true_return))
 
     return checkpoints

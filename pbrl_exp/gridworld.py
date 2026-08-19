@@ -12,13 +12,10 @@ State representation: (row, col) as a flat index 0..48, one-hot encoded for the
 reward-model MLP.
 """
 import numpy as np
-# 4x4 grid
-GRID_SIZE = 4
-# Define special states
-GOAL = (3, 3)
-TRAP = (1, 1)
-START = (0, 0)
-MAX_STEPS = 20
+from .config import (
+    GRID_SIZE, GOAL, TRAP, START, MAX_STEPS,
+    STEP_COST, WALL_PENALTY, TRAP_PENALTY, GOAL_REWARD,
+)
 # Action space = {up, down, left, right}
 ACTIONS = [(-1, 0), (1, 0), (0, -1), (0, 1)] 
 N_ACTIONS = len(ACTIONS)
@@ -55,14 +52,14 @@ class GridWorld:
             self.pos = (nr, nc)
         self.t += 1
 
-        reward = -1.0
+        reward = STEP_COST
         if hit_wall:
-            reward -= 1.0
+            reward += WALL_PENALTY
         if self.pos == TRAP:
-            reward -= 8.0
+            reward += TRAP_PENALTY
         done = False
         if self.pos == GOAL:
-            reward += 10.0
+            reward += GOAL_REWARD
             done = True
         if self.t >= MAX_STEPS:
             done = True

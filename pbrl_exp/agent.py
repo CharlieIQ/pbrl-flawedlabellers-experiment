@@ -1,10 +1,11 @@
 import numpy as np
 from .gridworld import N_STATES, N_ACTIONS, state_to_idx, GridWorld, one_hot, MAX_STEPS
+from .config import AGENT_LR, AGENT_GAMMA, AGENT_EPSILON, Q_INIT_STD, Q_TARGET_CLIP, EVAL_EPISODES
 
 class QLearningAgent:
-    def __init__(self, lr=0.2, gamma=0.9, epsilon=0.7, seed=0):
+    def __init__(self, lr=AGENT_LR, gamma=AGENT_GAMMA, epsilon=AGENT_EPSILON, seed=0):
         rng0 = np.random.default_rng(seed)
-        self.Q = rng0.normal(0, 0.01, size=(N_STATES, N_ACTIONS)).astype(np.float32)
+        self.Q = rng0.normal(0, Q_INIT_STD, size=(N_STATES, N_ACTIONS)).astype(np.float32)
         self.lr = lr
         self.gamma = gamma
         self.epsilon = epsilon
@@ -26,10 +27,10 @@ class QLearningAgent:
                 pred_r = ensemble.predict_reward(one_hot(next_pos)[None, :])[0]
                 s, ns = state_to_idx(pos), state_to_idx(next_pos)
                 target = pred_r if done else pred_r + self.gamma * np.max(self.Q[ns])
-                target = np.clip(target, -15.0, 15.0)
+                target = np.clip(target, -Q_TARGET_CLIP, Q_TARGET_CLIP)
                 self.Q[s, a] += self.lr * (target - self.Q[s, a])
 
-    def evaluate_true_return(self, env: GridWorld, n_episodes=10):
+    def evaluate_true_return(self, env: GridWorld, n_episodes=EVAL_EPISODES):
         """Run the CURRENT greedy policy in the real env and measure TRUE reward
         this is our evaluation metric, never used for training."""
         returns = []

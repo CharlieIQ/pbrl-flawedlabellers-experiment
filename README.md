@@ -1,4 +1,4 @@
-# Does Smart Querying Survive a Flawed Judge? Testing Query-Efficiency Claims Under Realistic Labellers in Preference Based Reinforcement Learning
+# Testing Query-Efficiency Claims Under Realistic Labellers in Preference Based Reinforcement Learning
 
 ## The Research Question
 
@@ -69,7 +69,7 @@ should shrink or disappear once the judge stops being perfect.
 From the repo root, with `numpy` and `matplotlib` installed (`pip install -r requirements.txt`):
 
 ```
-python run_all.py
+[python run_all.py](https://github.com/CharlieIQ/pbrl-flawedlabellers-experiment)
 ```
 
 This runs the full sweep and generates every figure. Everything lands in `results/`.

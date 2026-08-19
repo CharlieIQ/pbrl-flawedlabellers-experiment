@@ -1,15 +1,16 @@
 import numpy as np
 from .gridworld import N_STATES
+from .config import ENSEMBLE_N_MODELS, ENSEMBLE_HIDDEN, ENSEMBLE_LR, MLP_INIT_STD, LOSS_EPS
 
 
 class TinyMLP:
     """One hidden layer MLP: N_STATES -> hidden -> 1 (predicted reward)."""
 
-    def __init__(self, hidden=16, seed=None, lr=0.05):
+    def __init__(self, hidden=ENSEMBLE_HIDDEN, seed=None, lr=ENSEMBLE_LR):
         rng = np.random.default_rng(seed)
-        self.W1 = rng.normal(0, 0.3, size=(N_STATES, hidden)).astype(np.float32)
+        self.W1 = rng.normal(0, MLP_INIT_STD, size=(N_STATES, hidden)).astype(np.float32)
         self.b1 = np.zeros(hidden, dtype=np.float32)
-        self.W2 = rng.normal(0, 0.3, size=(hidden, 1)).astype(np.float32)
+        self.W2 = rng.normal(0, MLP_INIT_STD, size=(hidden, 1)).astype(np.float32)
         self.b2 = np.zeros(1, dtype=np.float32)
         self.lr = lr
 
@@ -46,7 +47,7 @@ class TinyMLP:
         self._backward(seg0_states, H0, -dlogit)
         self._backward(seg1_states, H1, dlogit)
 
-        loss = -(label * np.log(p1 + 1e-8) + (1 - label) * np.log(1 - p1 + 1e-8))
+        loss = -(label * np.log(p1 + LOSS_EPS) + (1 - label) * np.log(1 - p1 + LOSS_EPS))
         return loss
 
     def _backward(self, X, H, dlogit_scalar):
@@ -67,7 +68,7 @@ class TinyMLP:
 
 
 class RewardEnsemble:
-    def __init__(self, n_models=3, hidden=16, seed=0, lr=0.05):
+    def __init__(self, n_models=ENSEMBLE_N_MODELS, hidden=ENSEMBLE_HIDDEN, seed=0, lr=ENSEMBLE_LR):
         self.models = [TinyMLP(hidden=hidden, seed=seed + i, lr=lr) for i in range(n_models)]
 
     def predict_reward(self, X):
@@ -95,4 +96,4 @@ class RewardEnsemble:
         for seg0, seg1, label in pairs:
             for m in self.models:
                 total_loss += m.train_step(seg0, seg1, label)
-        return total_loss / (len(pairs) * len(self.models) + 1e-8)
+        return total_loss / (len(pairs) * len(self.models) + LOSS_EPS)
