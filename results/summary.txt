@@ -1,0 +1,25 @@
+=== Query efficiency under flawed labellers: summary ===
+
+-- At query_budget=20 --
+  oracle       disagreement= -14.0  random= -23.8  advantage(disagreement-random)=  +9.8
+  noisy_p0.2   disagreement= -17.4  random= -25.2  advantage(disagreement-random)=  +7.8
+  noisy_p0.4   disagreement= -30.6  random= -32.2  advantage(disagreement-random)=  +1.6
+  myopic_k3    disagreement= -24.0  random= -18.8  advantage(disagreement-random)=  -5.2
+
+-- At query_budget=100 --
+  oracle       disagreement=   4.0  random=  -4.0  advantage(disagreement-random)=  +8.0
+  noisy_p0.2   disagreement= -28.6  random= -29.6  advantage(disagreement-random)=  +1.0
+  noisy_p0.4   disagreement= -22.2  random= -28.4  advantage(disagreement-random)=  +6.2
+  myopic_k3    disagreement= -26.8  random= -31.6  advantage(disagreement-random)=  +4.8
+
+-- At query_budget=400 --
+  oracle       disagreement=   4.0  random=   4.0  advantage(disagreement-random)=  +0.0
+  noisy_p0.2   disagreement= -14.4  random=  -4.8  advantage(disagreement-random)=  -9.6
+  noisy_p0.4   disagreement= -35.4  random= -35.0  advantage(disagreement-random)=  -0.4
+  myopic_k3    disagreement= -23.6  random= -27.4  advantage(disagreement-random)=  +3.8
+
+-- Disagreement's advantage over random, averaged across all budgets --
+  oracle       mean advantage= +6.92
+  noisy_p0.2   mean advantage= +4.68
+  noisy_p0.4   mean advantage= -0.72
+  myopic_k3    mean advantage= +0.40
