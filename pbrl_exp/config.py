@@ -1,8 +1,6 @@
 """
 Central place for every hyperparameter / magic number used by the
-experiment. Nothing here is derived -- these are the knobs you'd turn to
-change what the experiment measures (as opposed to constants like ACTIONS
-that are just structural).
+experiment. 
 
 Grouped by the module that consumes them.
 """
@@ -14,9 +12,7 @@ Grouped by the module that consumes them.
 # 4x4 grid
 GRID_SIZE = 4
 # Special cells: agent starts top-left, goal is bottom-right, trap is a
-# single cell near the start that a myopic labeller (one that only looks at
-# the end of a clip) won't "see" if it happened early in the segment.
-GOAL = (3, 3)
+# single cell near the start
 TRAP = (1, 1)
 START = (0, 0)
 # Episode length cap (steps)
