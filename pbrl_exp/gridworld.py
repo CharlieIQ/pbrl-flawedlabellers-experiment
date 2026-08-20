@@ -1,14 +1,14 @@
 """
 A small GridWorld built specifically to make labeller quality matter.
 
-Layout (7x7):
+Layout (4x4):
   - Agent starts top-left, goal is bottom-right (+10 reward).
   - Every step costs -1 (encourages efficiency).
   - A "trap" cell early in a likely path gives -8 reward once, and staying near
     it doesn't matter after -- the point is a myopic labeller that only looks
     at the END of a clip won't see the trap if it happened early in the clip.
 
-State representation: (row, col) as a flat index 0..48, one-hot encoded for the
+State representation: (row, col) as a flat index 0..15, one-hot encoded for the
 reward-model MLP.
 """
 import numpy as np
