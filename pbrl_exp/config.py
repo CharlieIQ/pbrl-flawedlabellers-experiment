@@ -13,8 +13,9 @@ Grouped by the module that consumes them.
 GRID_SIZE = 4
 # Special cells: agent starts top-left, goal is bottom-right, trap is a
 # single cell near the start
-TRAP = (1, 1)
 START = (0, 0)
+GOAL = (GRID_SIZE - 1, GRID_SIZE - 1)
+TRAP = (1, 1)
 # Episode length cap (steps)
 MAX_STEPS = 20
 
